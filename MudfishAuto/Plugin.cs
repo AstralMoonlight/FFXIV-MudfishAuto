@@ -55,6 +55,35 @@ public sealed class Plugin : IDalamudPlugin
         pi.UiBuilder.OpenConfigUi += Toggle;
         pi.UiBuilder.OpenMainUi += Toggle;
         framework.Update += OnUpdate;
+        _ = StartAuto();
+    }
+
+    // Al cargar el plugin (normalmente en la pantalla de título) deja que Mudfish elija los nodos.
+    private async Task StartAuto()
+    {
+        if (!config.Enabled) return;
+        await gate.WaitAsync();
+        try
+        {
+            var (iid, _) = item ??= await Mudfish.Item();
+            var current = await Mudfish.Current(iid);
+            var auto = new Route { Mode = current.Mode, From = -1, To = -1, Label = "Selección automática" };
+            if (current.SameAs(auto)) { status = "Mudfish ya estaba en selección automática."; return; }
+
+            await Mudfish.Apply(auto);
+            await Mudfish.ResetPings();
+            quietUntil = DateTime.UtcNow + Cooldown;
+            route = auto.Label;
+            status = $"{DateTime.Now:HH:mm} inicio → selección automática de nodos";
+            log.Information(status);
+            chat.Print("[Mudfish] Inicio: selección automática de nodos.");
+        }
+        catch (Exception e)
+        {
+            status = $"Error: {e.Message}";
+            log.Error(e, "Mudfish Auto (inicio)");
+        }
+        finally { gate.Release(); }
     }
 
     public void Dispose()
@@ -119,7 +148,9 @@ public sealed class Plugin : IDalamudPlugin
             var real = travelled ? (median > 0 ? median : ping) : ping;
             if (!force && (real == 0 || best.Rtt + config.MarginMs >= real))
             {
-                status = $"{DateTime.Now:HH:mm} {dcName}: ping {real} ms; la mejor recomendada ({best.Rtt:0} ms) no mejora lo suficiente.";
+                status = real == 0
+                    ? $"{DateTime.Now:HH:mm} {dcName}: todavía no hay mediciones de ping de esta ruta."
+                    : $"{DateTime.Now:HH:mm} {dcName}: ping {real} ms; la mejor recomendada ({best.Rtt:0} ms) no mejora lo suficiente.";
                 log.Information(status);
                 return;
             }
