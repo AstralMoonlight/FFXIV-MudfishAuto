@@ -1,0 +1,8 @@
+{
+  "Author": "AstralMoonlight",
+  "Name": "Mudfish Auto",
+  "Punchline": "Cambia a la ruta recomendada de Mudfish cuando el ping se dispara.",
+  "Description": "Vigila el ping de Mudfish hacia el data center actual. Si sube por encima de la media o hay pérdida de paquetes, o si cambias de región, aplica la ruta que Mudfish recomienda. Requiere Mudfish abierto en modo simple. Comando: /mudfish",
+  "RepoUrl": "https://github.com/AstralMoonlight/FFXIV-MudfishAuto",
+  "Tags": [ "mudfish", "network", "ping", "latency" ]
+}
