@@ -6,10 +6,10 @@ Plugin de Dalamud para FFXIV. Cambia la ruta de Mudfish cuando el ping hacia tu 
 
 - Al iniciar el plugin pone Mudfish en selección automática de nodos.
 - Cada 30 segundos lee el ping que Mudfish mide hacia el data center donde estás.
-- Si las dos últimas mediciones pasan la media por más del margen (40 ms por defecto) o son pérdida de paquetes, pide a Mudfish sus rutas recomendadas y cambia a la mejor. Solo cambia si esa ruta promete un ping menor por al menos el margen.
-- Después de un cambio espera 5 minutos antes de volver a cambiar.
-- Al entrar al juego o viajar a otra región compara tu ping con la mejor ruta recomendada para ese data center.
-- `/mudfish` muestra el data center, el ping, la media y la ruta actual. Ahí se ajusta el margen, se apaga el cambio automático o se cambia a mano.
+- Si las dos últimas mediciones pasan la media por más de 40 ms o son pérdida de paquetes, pide a Mudfish sus rutas recomendadas y cambia a la mejor.
+- Después de iniciar y al viajar a otra región, en cuanto hay unos 3 minutos de mediciones, compara tu ping con la mejor ruta recomendada para ese data center. La selección automática de Mudfish a veces elige una ruta peor que su propia recomendación; esto la corrige.
+- Solo cambia a una ruta recomendada si promete al menos 20 ms menos que tu ping. Después de un cambio espera 5 minutos antes de volver a cambiar por un pico.
+- `/mudfish` muestra el data center, el ping, la media y la ruta actual. Ahí se ajustan los dos márgenes, se apaga el cambio automático o se cambia a mano.
 
 ## Requisitos
 
